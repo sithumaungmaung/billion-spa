@@ -37,7 +37,11 @@ class UserForm
                     ->label('Branch')
                     ->relationship(
                         'adminBranches',
-                        'name'
+                        'name',
+                        fn ($query) => $query->whereIn(
+                            'branches.id',
+                            auth()->user()->adminBranches->pluck('id')
+                        )
                     )
                     ->multiple()
                     ->preload()
