@@ -19,6 +19,16 @@ class UsersTable
                 TextColumn::make('email')
                     ->label('Email address')
                     ->searchable(),
+                TextColumn::make('roles.name')
+                    ->label('Role')
+                    ->searchable()
+                    ->badge()
+                    ->color(fn ($state): string => match ($state) {
+                        'admin' => 'success',
+                        'staff' => 'warning',
+                        default => 'gray',
+                    })
+                    ->toggleable(),
                 TextColumn::make('email_verified_at')
                     ->dateTime()
                     ->sortable(),

@@ -51,9 +51,12 @@ class UserForm
             
             Select::make('roles')
                 ->label('Roles')
-                ->relationship('roles', 'name')
-                // ->multiple()
-
+                ->relationship(
+                        name: 'roles',
+                        titleAttribute: 'name',
+                        modifyQueryUsing: fn ($query) => $query->where('name', '!=', 'customer')
+                    )
+            
             ]);
     }
 }

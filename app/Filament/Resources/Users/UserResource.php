@@ -64,7 +64,7 @@ class UserResource extends BaseResource
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()
-            ->role('admin'); // Spatie ရဲ့ role scope ကို သုံးထားတာပါ
+            ->role(['admin', 'staff']); // Spatie ရဲ့ role scope ကို သုံးထားတာပါ
     }
 
     // public static function getEloquentQuery(): Builder

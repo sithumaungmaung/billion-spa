@@ -103,7 +103,8 @@ class CustomerCreatePage extends BasePage
 
     private function autoGenerateEmailAndPassword(): void
     {
-        $email  = "CUSTOMER_".str_replace(' ', '_', $this->name)."_".substr(time(), 0, 5)."@gmail.com";
+        $randNum = rand(1000, 9999);
+        $email  = "CUSTOMER_".str_replace(' ', '_', $this->name)."_".substr(time(), 0, 5)."_".$randNum."@gmail.com";
         $password = Hash::make($email);
         $uniqueCustomerID = 'CUS-'
             . substr(md5(uniqid('', true)), 0, 6) // random 6 chars
