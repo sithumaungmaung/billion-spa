@@ -2,29 +2,36 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Pages\BasePage;
+use App\Models\DailyRoomRecord;
+use App\Models\ExtraService;
+use App\Models\ExtraServiceSale;
+use App\Models\Product;
+use App\Models\ProductSale;
+use App\Models\Room;
+use App\Models\Therapist;
+use App\Models\TherapistType;
+use App\Models\TimeSlot;
 use BackedEnum;
 use Carbon\Carbon;
-use App\Models\Room;
-use App\Models\Product;
-use App\Models\TimeSlot;
-use Filament\Forms\Form;
-use Filament\Pages\Page;
-use App\Models\Therapist;
-use App\Models\ProductSale;
-use App\Models\ExtraService;
 use Filament\Actions\Action;
-use Filament\Schemas\Schema;
-use App\Models\TherapistType;
-use App\Models\DailyRoomRecord;
-use App\Models\ExtraServiceSale;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Contracts\HasForms;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Notifications\Notification;
 use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
+use Filament\Forms\Form;
+use Filament\Notifications\Notification;
+use Filament\Pages\Page;
+use Filament\Schemas\Schema;
+use Filament\Tables\Columns\TextColumn;
 
-class RoomManagement extends Page implements HasForms
+class RoomManagement extends BasePage implements HasForms
 {
+
+    // Permissions
+    protected static function getPermissionName(): string
+    {
+        return 'room-management';
+    }
 
     use InteractsWithForms;
 

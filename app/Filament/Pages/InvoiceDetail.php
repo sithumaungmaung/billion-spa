@@ -2,13 +2,21 @@
 
 namespace App\Filament\Pages;
 
-use App\Models\Invoice;
-use Filament\Pages\Page;
-use App\Models\InvoiceRoom;
+use App\Filament\Pages\BasePage;
 use App\Models\DailyRoomRecord;
+use App\Models\Invoice;
+use App\Models\InvoiceRoom;
+use Filament\Pages\Page;
 
-class InvoiceDetail extends Page
+class InvoiceDetail extends BasePage
 {
+
+    // Permissions
+    protected static function getPermissionName(): string
+    {
+        return 'invoice-detail';
+    }
+
     protected string $view = 'filament.pages.invoice-detail';
     protected static bool $shouldRegisterNavigation = false;
 

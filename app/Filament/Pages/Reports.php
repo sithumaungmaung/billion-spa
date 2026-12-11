@@ -2,11 +2,19 @@
 
 namespace App\Filament\Pages;
 
-use Filament\Pages\Page;
+use App\Filament\Pages\BasePage;
 use BackedEnum;
+use Filament\Pages\Page;
 
-class Reports extends Page
+class Reports extends BasePage
 {
+
+    // Permissions
+    protected static function getPermissionName(): string
+    {
+        return 'reports';
+    }
+
     protected string $view = 'filament.pages.reports';
 
 

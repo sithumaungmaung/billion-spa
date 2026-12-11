@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Therapists;
 
+use App\Filament\Resources\BaseResource;
 use App\Filament\Resources\Therapists\Pages\CreateTherapist;
 use App\Filament\Resources\Therapists\Pages\EditTherapist;
 use App\Filament\Resources\Therapists\Pages\ListTherapists;
@@ -16,7 +17,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
-class TherapistResource extends Resource
+class TherapistResource extends BaseResource
 {
     protected static ?string $model = Therapist::class;
 
@@ -58,5 +59,11 @@ class TherapistResource extends Resource
             'create' => CreateTherapist::route('/create'),
             'edit' => EditTherapist::route('/{record}/edit'),
         ];
+    }
+
+    // permission ကို အခြေခံပြီး Admin Resource ကို access လုပ်နိုင်မလားဆိုတာကို စစ်ပါတယ်
+    protected static function getPermissionPrefix(): string
+    {
+        return 'therapists';
     }
 }

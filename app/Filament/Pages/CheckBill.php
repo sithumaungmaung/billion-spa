@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 
+use App\Filament\Pages\BasePage;
 use App\Models\CustomerInfo;
 use App\Models\CustomerPrepaidTransaction;
 use App\Models\DailyRoomRecord;
@@ -21,8 +22,15 @@ use Illuminate\Support\Facades\Auth;
 
 
 
-class CheckBill extends Page
+class CheckBill extends BasePage
 {
+
+    //  Permissions
+    protected static function getPermissionName(): string
+    {
+        return 'check-bill';
+    }
+
     use BillTraits, InteractsWithForms;
 
 
@@ -37,7 +45,7 @@ class CheckBill extends Page
     ];
 
 
-    //
+
 
     protected static ?string $navigationLabel = 'Rooms';
 

@@ -2,21 +2,21 @@
 
 namespace App\Filament\Resources\Permissions;
 
+use App\Filament\Resources\BaseResource;
 use App\Filament\Resources\Permissions\Pages\CreatePermission;
 use App\Filament\Resources\Permissions\Pages\EditPermission;
 use App\Filament\Resources\Permissions\Pages\ListPermissions;
 use App\Filament\Resources\Permissions\Schemas\PermissionForm;
 use App\Filament\Resources\Permissions\Tables\PermissionsTable;
-// use App\Models\Permission;
-use Spatie\Permission\Models\Permission;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Spatie\Permission\Models\Permission;
 use UnitEnum;
 
-class PermissionResource extends Resource
+class PermissionResource extends BaseResource
 {
     protected static ?string $model = Permission::class;
 
@@ -53,4 +53,12 @@ class PermissionResource extends Resource
             'edit' => EditPermission::route('/{record}/edit'),
         ];
     }
+
+    // permission ကို အခြေခံပြီး Admin Resource ကို access လုပ်နိုင်မလားဆိုတာကို စစ်ပါတယ်
+
+    protected static function getPermissionPrefix(): string
+    {
+        return 'permission';
+    }
+    
 }

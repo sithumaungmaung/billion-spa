@@ -15,9 +15,13 @@ class PermissionsTable
         return $table
             ->columns([
                 TextColumn::make('name')
-                    ->searchable(),
+                        ->searchable(),
+                TextColumn::make('group_name')
+                        ->searchable()
+                        ->toggleable(),
                 TextColumn::make('guard_name')
-                    ->searchable(),
+                        ->searchable()
+                        ->toggleable(),
             ])
             ->filters([
                 //

@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Exports\Invoices\InvoiceExport;
+use App\Filament\Pages\BasePage;
 use App\Jobs\InvoiceExportExcelJob;
 use App\Models\ExcelExportList;
 use App\Services\ExportService;
@@ -11,8 +12,15 @@ use Filament\Pages\Page;
 use Illuminate\Support\Facades\Storage;
 use Maatwebsite\Excel\Facades\Excel;
 
-class ExcelExportPage extends Page
+class ExcelExportPage extends BasePage
 {
+
+    // Permissions
+    protected static function getPermissionName(): string
+    {
+        return 'excel-export';
+    }
+
     protected string $view = 'filament.pages.excel-export-page';
     protected static string | BackedEnum | null $navigationIcon = 'heroicon-m-document-text';
     protected static ?int $navigationSort = 4;

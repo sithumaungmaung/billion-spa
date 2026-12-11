@@ -44,7 +44,9 @@ class ProductsTable
             ->recordActions([
                 EditAction::make(),
                 ViewAction::make(),
-                DeleteAction::make(),
+                // DeleteAction::make(),
+                DeleteAction::make()
+                    ->visible(fn () => auth()->user()?->can('products-delete') ?? false)
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

@@ -15,8 +15,15 @@ use Illuminate\Support\Facades\Hash;
 
 
 
-class CustomerCreatePage extends Page
+class CustomerCreatePage extends BasePage
 {
+
+    // Permissions
+    protected static function getPermissionName(): string
+    {
+        return 'customer-view';
+    }
+
     protected string $view = 'filament.pages.customer-create-page';
 
     protected static string | UnitEnum | null $navigationGroup = 'Admin, Therapists & Customers ';

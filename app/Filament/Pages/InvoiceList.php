@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Pages\BasePage;
 use App\Jobs\InvoiceExportExcelJob;
 use App\Models\Invoice;
 use App\Services\ExportService;
@@ -9,8 +10,15 @@ use BackedEnum;
 use Filament\Pages\Page;
 use Livewire\WithPagination;
 
-class InvoiceList extends Page
+class InvoiceList extends BasePage
 {
+
+    // Permissions
+    protected static function getPermissionName(): string
+    {
+        return 'invoice-view';
+    }
+
     protected static bool $shouldRegisterNavigation = true;
 
 

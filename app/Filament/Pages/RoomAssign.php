@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Pages\BasePage;
 use App\Models\DailyRoomRecord;
 use App\Models\Room;
 use App\Models\Therapist;
@@ -14,8 +15,15 @@ use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Schemas\Schema;
 
-class RoomAssign extends Page implements HasForms
+class RoomAssign extends BasePage implements HasForms
 {
+
+    // Permissions
+    protected static function getPermissionName(): string
+    {
+        return 'room-assign';
+    }
+
     protected string $view = 'filament.pages.room-assign';
 
     protected static ?string $navigationLabel = 'Room Assign Page';

@@ -26,7 +26,8 @@ class UserForm
                     ->required(),
                 TextInput::make('password')
                     ->password()
-                    ->required(),
+                    ->dehydrated(fn ($state) => filled($state))
+                    ->required(fn (string $context): bool => $context === 'create'),
                 DateTimePicker::make('email_verified_at')
                         ->disabledOn('edit')
                         ->default(now()->format('Y-m-d H:i:s'))
@@ -45,7 +46,13 @@ class UserForm
                     )
                     ->multiple()
                     ->preload()
+                    
                     ->required(),
+            
+            Select::make('roles')
+                ->label('Roles')
+                ->relationship('roles', 'name')
+                // ->multiple()
 
             ]);
     }

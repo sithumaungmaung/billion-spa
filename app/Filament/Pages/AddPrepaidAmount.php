@@ -2,16 +2,26 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Pages\BasePage;
 use App\Models\CustomerPrepaidTransaction;
 use App\Models\User;
 use BackedEnum, UnitEnum;
 use Filament\Forms\Components\Select;
+use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Schemas\Schema;
-use Filament\Notifications\Notification;
 
-class AddPrepaidAmount extends Page
+class AddPrepaidAmount extends BasePage
 {
+
+
+    // Permissions
+    protected static function getPermissionName(): string
+    {
+        return 'add-prepaid-amount';
+    }
+
+
     protected string $view = 'filament.pages.add-prepaid-amount';
 
     protected static BackedEnum|string|null $navigationIcon = 'heroicon-o-banknotes';

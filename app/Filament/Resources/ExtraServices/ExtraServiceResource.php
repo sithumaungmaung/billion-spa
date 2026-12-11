@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\ExtraServices;
 
+use App\Filament\Resources\BaseResource;
 use App\Filament\Resources\ExtraServices\Pages\CreateExtraService;
 use App\Filament\Resources\ExtraServices\Pages\EditExtraService;
 use App\Filament\Resources\ExtraServices\Pages\ListExtraServices;
@@ -16,7 +17,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
-class ExtraServiceResource extends Resource
+class ExtraServiceResource extends BaseResource
 {
     protected static ?string $model = ExtraService::class;
 
@@ -64,5 +65,12 @@ class ExtraServiceResource extends Resource
             'create' => CreateExtraService::route('/create'),
             'edit' => EditExtraService::route('/{record}/edit'),
         ];
+    }
+
+    // permission ကို အခြေခံပြီး Admin Resource ကို access လုပ်နိုင်မလားဆိုတာကို စစ်ပါတယ်
+
+    protected static function getPermissionPrefix(): string
+    {
+        return 'extra-services';
     }
 }

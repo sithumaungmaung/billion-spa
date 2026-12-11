@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Rooms;
 
+use App\Filament\Resources\BaseResource;
 use App\Filament\Resources\Rooms\Pages\CreateRoom;
 use App\Filament\Resources\Rooms\Pages\EditRoom;
 use App\Filament\Resources\Rooms\Pages\ListRooms;
@@ -16,7 +17,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
-class RoomResource extends Resource
+class RoomResource extends BaseResource
 {
     protected static ?string $model = Room::class;
 
@@ -59,4 +60,11 @@ class RoomResource extends Resource
             'edit' => EditRoom::route('/{record}/edit'),
         ];
     }
+
+    // permission ကို အခြေခံပြီး Admin Resource ကို access လုပ်နိုင်မလားဆိုတာကို စစ်ပါတယ်
+    protected static function getPermissionPrefix(): string
+    {
+        return 'rooms';
+    }
+    
 }

@@ -1,48 +1,50 @@
 <x-filament-panels::page>
     <div class="w-full space-y-6">
-        <form wire:submit.prevent="createCustomer">
-            <x-filament::section>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @can('customer-create')
+            <form wire:submit.prevent="createCustomer">
+                <x-filament::section>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-                    <x-filament-forms::field-wrapper id="name" label="Name" required>
-                        <x-filament::input.wrapper :valid="!$errors->has('name')">
-                            <x-filament::input wire:model.defer="name" id="name" placeholder="Full Name" />
-                        </x-filament::input.wrapper>
-                    </x-filament-forms::field-wrapper>
+                        <x-filament-forms::field-wrapper id="name" label="Name" required>
+                            <x-filament::input.wrapper :valid="!$errors->has('name')">
+                                <x-filament::input wire:model.defer="name" id="name" placeholder="Full Name" />
+                            </x-filament::input.wrapper>
+                        </x-filament-forms::field-wrapper>
 
-                    <x-filament-forms::field-wrapper id="phone" label="Phone" required>
-                        <x-filament::input.wrapper :valid="!$errors->has('phone')">
-                            <x-filament::input wire:model.defer="phone" id="phone" placeholder="09..." />
-                        </x-filament::input.wrapper>
-                    </x-filament-forms::field-wrapper>
+                        <x-filament-forms::field-wrapper id="phone" label="Phone" required>
+                            <x-filament::input.wrapper :valid="!$errors->has('phone')">
+                                <x-filament::input wire:model.defer="phone" id="phone" placeholder="09..." />
+                            </x-filament::input.wrapper>
+                        </x-filament-forms::field-wrapper>
 
-                    <x-filament-forms::field-wrapper id="dob" label="Date of Birth">
-                        <x-filament::input.wrapper :valid="!$errors->has('date_of_birth')">
-                            <x-filament::input wire:model.defer="date_of_birth" id="dob" type="date" />
-                        </x-filament::input.wrapper>
-                    </x-filament-forms::field-wrapper>
+                        <x-filament-forms::field-wrapper id="dob" label="Date of Birth">
+                            <x-filament::input.wrapper :valid="!$errors->has('date_of_birth')">
+                                <x-filament::input wire:model.defer="date_of_birth" id="dob" type="date" />
+                            </x-filament::input.wrapper>
+                        </x-filament-forms::field-wrapper>
 
-                    <x-filament-forms::field-wrapper id="branch" label="Branch" required>
-                        <x-filament::input.wrapper :valid="!$errors->has('selectedBranch')">
-                            <x-filament::input.select wire:model.defer="selectedBranch" id="branch">
-                                <option value="">Select a Branch</option>
-                                @foreach ($branches as $id => $branch)
-                                    <option value="{{ $branch->id }}">{{ $branch['name'] }}</option>
-                                @endforeach
-                            </x-filament::input.select>
-                        </x-filament::input.wrapper>
-                    </x-filament-forms::field-wrapper>
+                        <x-filament-forms::field-wrapper id="branch" label="Branch" required>
+                            <x-filament::input.wrapper :valid="!$errors->has('selectedBranch')">
+                                <x-filament::input.select wire:model.defer="selectedBranch" id="branch">
+                                    <option value="">Select a Branch</option>
+                                    @foreach ($branches as $id => $branch)
+                                        <option value="{{ $branch->id }}">{{ $branch['name'] }}</option>
+                                    @endforeach
+                                </x-filament::input.select>
+                            </x-filament::input.wrapper>
+                        </x-filament-forms::field-wrapper>
 
-                </div>
+                    </div>
 
-                <x-slot name="footer">
-                    <x-filament::button type="submit" wire:loading.attr="disabled">
-                        <span wire:loading.remove>Register Customer</span>
-                        <span wire:loading>Registering...</span>
-                    </x-filament::button>
-                </x-slot>
-            </x-filament::section>
-        </form>
+                    <x-slot name="footer">
+                        <x-filament::button type="submit" wire:loading.attr="disabled">
+                            <span wire:loading.remove>Register Customer</span>
+                            <span wire:loading>Registering...</span>
+                        </x-filament::button>
+                    </x-slot>
+                </x-filament::section>
+            </form>
+        @endcan
     </div>
 
     {{--  --}}
