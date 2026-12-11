@@ -18,6 +18,7 @@ class RoleForm
         return $schema
             ->components([
                 TextInput::make('name')
+                    ->disabledOn('edit')
                     ->required(),
 
                 Section::make('Permissions')

@@ -86,45 +86,8 @@ class RolePermissionSeeder extends Seeder
                 'room-assign'
             ]
 
-            // 'daily-room-records' => [
-            //     'daily-room-records-view', 'daily-room-records-create', 'daily-room-records-update', 'daily-room-records-delete'
-            // ],
 
-            // 'branches-view', 'branches-create', 'branches-update', 'branches-delete',
-
-            //  'rooms-view', 'rooms-create', 'rooms-update', 'rooms-delete',
-
-            // 'role-view', 'role-create', 'role-update', 'role-delete',
-            
-            // 'permission-view', 'permission-create', 'permission-update', 'permission-delete',
-
-            //  'therapist-types-view', 'therapist-types-create', 'therapist-types-update', 'therapist-types-delete',
-
-            // 'extra-services-view', 'extra-services-create', 'extra-services-update', 'extra-services-delete',
-
-            // 'admin-view', 'admin-create', 'admin-update', 'admin-delete',
-            
-            // 'customer-view', 'customer-create', 'customer-update', 'customer-delete',
-            
-            // 'therapists-view', 'therapists-create', 'therapists-update', 'therapists-delete',
-            
-            // 'products-view', 'products-create', 'products-update', 'products-delete',
-         
-
-
-           
-            
-          
-            
-            // 'daily-room-records-view', 'daily-room-records-create', 'daily-room-records-update', 'daily-room-records-delete',
-            
-            // custom class
-            // 'invoice-view',
-            
-            // 'report-view', 
-            
-            // 'add-prepaid-amount', 'check-bill', 'excel-export', 'room-management', 'room-assign', 
-            ];
+        ];
 
         foreach ($permissions as $group => $permissions) {
             
