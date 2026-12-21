@@ -97,8 +97,9 @@ class DailyRoomRecord extends Model
         $endTime = Carbon::parse($this->end_time);
 
         $totalMinutes = $startTime->diffInMinutes($endTime) / 60;
-        // return round($totalMinutes);
         return ceil($totalMinutes);
+        // return round($startTime->diffInMinutes($endTime) / 60, 2);
+        return max(1, round($totalMinutes, 2));
     }
 
 

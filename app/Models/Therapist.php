@@ -22,7 +22,17 @@ class Therapist extends Model
         return $this->hasMany(DailyRoomRecord::class);
     }
 
-    // public function room/
+    public function dailyRoomRecordsTotalCount()
+    {
+        return $this->dailyRoomRecords()->count();
+    }
+
+    public function getDailyRoomRecordsTotalTimeAttribute()
+    {
+        return $this->dailyRoomRecords->sum(function ($record) {
+            return $record->total_time;
+        });
+    }
 
 
 

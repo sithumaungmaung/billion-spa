@@ -37,6 +37,7 @@ class InvoiceList extends BasePage
         return 'Billing';
     }
 
+    public $branchId;
     public $invoices;
     public $invoice_no;
     public $searchKeyword;
@@ -48,11 +49,12 @@ class InvoiceList extends BasePage
     public $excelEndDate ;
 
     public function mount(){
+        $this->branchId = session('branch_id');
         $this->excelEndDate = now()->toDateString();
     }
     public function getInvoices()
     {
-        $query = Invoice::query();
+        $query = Invoice::where('branch_id', $this->branchId);
 
         $query = $query->when($this->searchKeyword, function ($query){
 
