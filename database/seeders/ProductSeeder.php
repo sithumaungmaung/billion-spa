@@ -39,12 +39,12 @@ class ProductSeeder extends Seeder
             ],
         ];
 
-        foreach ($branches as $id) {
+        // foreach ($branches as $id) {
             foreach ($allProducts as $type => $products) {
 
                 foreach ($products as $product) {
                     Product::firstOrCreate([
-                        'branch_id' => $id,
+                        'branch_id' => 1,
                         'name' => $product['name'], // unique per branch
                         'product_code' => $product['product_code'],
                     ],
@@ -55,6 +55,6 @@ class ProductSeeder extends Seeder
                 }
             }
 
-        }
+        // }
     }
 }

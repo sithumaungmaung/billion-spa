@@ -26,7 +26,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('invoices', function (Blueprint $table) {
-            $table->dropColumn(['discount_percent', 'discount_amount', 'tax_percent', 'tax_amount']);
+            $table->dropColumn(['discount_percent', 'discount_amount', 'service_charge_percent', 'service_charge']);
         });
     }
 };

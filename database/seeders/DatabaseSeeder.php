@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\AdminBranch;
 use App\Models\User;
 use Database\Seeders\BranchSeeder;
 use Database\Seeders\ExtraServiceSeeder;
@@ -29,17 +30,29 @@ class DatabaseSeeder extends Seeder
 
         $psn = User::factory()->create([
             'name' => 'Admin',
-            'email' => 'admin@gmail.com',
+            'email' => 'admin@mail.com',
             'password' => Hash::make('admin123'),
         ]);
         $psn->assignRole('admin');
-        // $psn->givePermissionTo('create_post');
+        AdminBranch::create(['user_id' => $psn->id, 'branch_id' => 1]);
 
-        User::factory()->create([
+        $sithu = User::factory()->create([
             'name' => 'Ko Sithu',
-            'email' => 'sithu@gmail.com',
+            'email' => 'sithu@mail.com',
             'password' => Hash::make('admin123'),
         ]);
+
+        $sithu->assignRole('admin');
+        AdminBranch::create(['user_id' => $sithu->id, 'branch_id' => 1]);
+
+        $tun = User::factory()->create([
+            'name' => 'Tun Saw Thant',
+            'email' => 'tunsawthant@mail.com',
+            'password' => Hash::make('admin123'),
+        ]);
+
+        $tun->assignRole('admin');
+        AdminBranch::create(['user_id' => $tun->id, 'branch_id' => 1]);
 
 
         $this->call(BranchSeeder::class);
@@ -48,6 +61,5 @@ class DatabaseSeeder extends Seeder
         $this->call(TherapistTypeSeeder::class);
         $this->call(ExtraServiceSeeder::class);
         $this->call(ProductSeeder::class);
-
     }
 }

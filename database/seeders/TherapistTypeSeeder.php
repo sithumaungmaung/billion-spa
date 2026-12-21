@@ -15,10 +15,10 @@ class TherapistTypeSeeder extends Seeder
     public function run(): void
     {
         $data = [
-            ['title' => 'Normal', 'price' => 0, 'branch_id' => Branch::all()->random()->id],
-            ['title' => 'VIP', 'price' => 5000, 'branch_id' => Branch::all()->random()->id],
-            ['title' => 'VVIP', 'price' => 10000, 'branch_id' => Branch::all()->random()->id],
-            ['title' => 'Elite', 'price' => 20000, 'branch_id' => Branch::all()->random()->id],
+            ['title' => 'Normal', 'price' => 0, 'branch_id' => 1],
+            ['title' => 'By Name', 'price' => 5000, 'branch_id' => 1],
+            ['title' => 'VIP', 'price' => 10000, 'branch_id' => 1],
+            // ['title' => 'Elite', 'price' => 20000, 'branch_id' => Branch::all()->random()->id],
         ];
 
         foreach ($data as $item) {
