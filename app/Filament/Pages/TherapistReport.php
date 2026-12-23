@@ -118,7 +118,7 @@ class TherapistReport extends BasePage
 
     public function therapistDetail($therapist_id)
     {
-        // dd($therapist_id);
+        return redirect()->route('filament.admin.pages.therapist-detail-report', ['therapist_id' => $therapist_id]);
     }
 
 }

@@ -47,6 +47,7 @@
                                         min="0"
                                         step="1"
                                         placeholder="0"
+                                        disabled
                                     />
                                 </x-filament::input.wrapper>
                             </x-filament-forms::field-wrapper>
