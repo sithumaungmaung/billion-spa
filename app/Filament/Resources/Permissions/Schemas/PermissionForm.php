@@ -28,7 +28,13 @@ class PermissionForm
                 ->validationMessages([
                     'regex' => 'ပုံစံ: {resource}-{action} (အများအားဖြင့် view, create, update, delete ကိုသုံးပါ · ဥပမာ: rooms-view, rooms-excel-export)။',
                 ])
-                ->helperText('ပုံစံ: {resource}-{action} · အများအားဖြင့် view, create, update, delete သုံးပါ (လိုအပ်မှ excel-export စသည် ထည့်သင့်ပါသည် · ဥပမာ: rooms-view, create-rooms မရေးရ)'),
+                ->helperText('ပုံစံ: {resource}-{action} · အများအားဖြင့် view, create, update, delete သုံးပါ 
+                (လိုအပ်မှ excel-export စသည် ထည့်သင့်ပါသည် · ဥပမာ: rooms-view, create-rooms မရေးရ)'),
+            
+                TextInput::make('group_name')
+                ->label('Group Name')
+                ->required()
+                // ->unique(ignoreRecord: false)
                  
             ]);
     }

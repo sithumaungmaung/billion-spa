@@ -459,8 +459,14 @@
 </x-filament-panels::page>
 
 
-<script>
+{{-- <script>
     window.addEventListener('check.bill', event => {
         window.open(event.detail.url, '_blank');
+    });
+</script> --}}
+
+<script>
+    window.addEventListener('check.bill', event => {
+        window.location.href = event.detail.url;
     });
 </script>

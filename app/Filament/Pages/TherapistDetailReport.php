@@ -5,6 +5,9 @@ namespace App\Filament\Pages;
 use App\Filament\Pages\BasePage;
 use App\Models\DailyRoomRecord;
 use App\Models\ExtraServiceSale;
+use App\Models\InvoiceExtraService;
+use App\Models\InvoiceProduct;
+use App\Models\ProductSale;
 use App\Models\Therapist;
 use Carbon\Carbon;
 
@@ -13,16 +16,19 @@ class TherapistDetailReport extends BasePage
     // Permissions
     protected static function getPermissionName(): string
     {
-        return 'report-view';
+        return 'therapist-report-detail';
     }
 
     protected static ?string $title = 'Therapist Detail Report';
+    protected static bool $shouldRegisterNavigation = false;
 
     protected string $view = 'filament.pages.therapist-detail-report';
 
+
+
+    public $branchId;
     public $years;
     public $months;
-    
 
     public ?string $therapist_id = null;
     public ?string $selectedMonth = null;
@@ -35,7 +41,9 @@ class TherapistDetailReport extends BasePage
     public $totalEarnings = 0;
 
     public $extraServices = [];
+    public $productSale = [];
     public $totalExtraServicesEarnings = 0;
+    public $totalProductSaleEarnings = 0;
     public $products = [];
 
     protected array $queryString = [
@@ -47,8 +55,11 @@ class TherapistDetailReport extends BasePage
         return redirect()->route('filament.admin.pages.therapist-report');
     }
 
+    
+
     public function mount(): void
     {
+        $this->branchId = session('branch_id');
         $earlist_year = Carbon::parse(DailyRoomRecord::min('created_at'))->year;
         $this->years = range($earlist_year, now()->year);
         $this->months = [
@@ -77,13 +88,16 @@ class TherapistDetailReport extends BasePage
          
         
         $this->dailyRoomRecords = DailyRoomRecord::with('room', 'therapistType', 'extraServices')
+                                ->where('branch_id', $this->branchId)
                                 ->where('therapist_id', $this->therapist_id)
                                 ->whereMonth('created_at', $this->selectedMonth)
                                 ->whereYear('created_at', $this->selectedYear)
                                 ->orderBy('created_at', 'desc')
+                                ->whereNotNull('invoice_id')
                                 ->get();
         // dd($this->dailyRoomRecords->toArray());
-        $this->getExtraServices();
+        $this->getExtraServiceSale();
+        $this->getProductSale();
 
         $this->monthlySessions = $this->dailyRoomRecords->count();
         $this->monthlyHours = $this->dailyRoomRecords->sum('total_time');
@@ -103,18 +117,30 @@ class TherapistDetailReport extends BasePage
     }
 
 
-    public function getExtraServices()
+    public function getExtraServiceSale()
     {
-        $recordIds = $this->dailyRoomRecords->pluck('id');
-        $this->extraServices = ExtraServiceSale::whereIn('daily_room_record_id', $recordIds)->with('extraService')->get(); 
-       
-
+        $recordIds = $this->dailyRoomRecords->pluck('invoice_id');
+        $this->extraServices = InvoiceExtraService::whereIn('invoice_id', $recordIds)
+                                ->with('extraService')
+                                ->get(); 
+    
+    
         $this->totalExtraServicesEarnings = $this->extraServices->sum(
-            
             fn($sale) => $sale->total_price,
         ); 
     }
 
-    // publi function getProduct
+
+    public function getProductSale()
+    {
+        $recordIds = $this->dailyRoomRecords->pluck('invoice_id');
+        $this->productSale = InvoiceProduct::whereIn('invoice_id', $recordIds)
+                            ->with('product')->get(); 
+       
+
+        $this->totalProductSaleEarnings = $this->productSale->sum(
+            fn($sale) => $sale->total_price,
+        ); 
+    }
 
 }

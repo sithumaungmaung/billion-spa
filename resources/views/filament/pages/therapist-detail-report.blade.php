@@ -183,83 +183,86 @@
         </table>
 
         {{-- Extra Services --}}
-        <x-filament::section>
-            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">Extra Services</h3>
-            <div class="mb-3">
-                <span class="text-sm text-gray-500">Total: </span>
-                <span class="text-sm font-semibold text-gray-900 dark:text-white">
-                    {{ $this->totalExtraServicesEarnings }}
-                 </span> 
-            </div>
-            <table class="w-full text-sm text-left border-collapse border border-gray-200 dark:border-white/10">
-                <thead class="bg-gray-100 text-gray-700 dark:bg-white/5 dark:text-gray-300">
-                    <tr class="border-b border-gray-200 dark:border-white/10">
-                        <th class="px-4 py-3 w-12 text-center">#</th>
-                        <th class="px-4 py-3">Service</th>
-                        <th class="px-4 py-3 text-right">Quantity</th>
-                        <th class="px-4 py-3 text-right">Unit Price</th>
-                        <th class="px-4 py-3 text-right">Total</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-gray-100 dark:divide-white/10">
-                    @if (!$this->extraServices)
-                        <tr>
-                            <td colspan="5" class="px-4 py-6 text-center text-gray-500">No extra services found.</td>
+        @can('therapist-report-detail-extra-service')
+            <x-filament::section>
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">Extra Services</h3>
+                <div class="mb-3">
+                    <span class="text-sm text-gray-500">Total: </span>
+                    <span class="text-sm font-semibold text-gray-900 dark:text-white">
+                        {{ $this->totalExtraServicesEarnings }}
+                    </span> 
+                </div>
+                <table class="w-full text-sm text-left border-collapse border border-gray-200 dark:border-white/10">
+                    <thead class="bg-gray-100 text-gray-700 dark:bg-white/5 dark:text-gray-300">
+                        <tr class="border-b border-gray-200 dark:border-white/10">
+                            <th class="px-4 py-3 w-12 text-center">#</th>
+                            <th class="px-4 py-3">Service</th>
+                            <th class="px-4 py-3 text-right">Quantity</th>
+                            <th class="px-4 py-3 text-right">Unit Price</th>
+                            <th class="px-4 py-3 text-right">Total</th>
                         </tr>
-                    @else
-                        @foreach ($this->extraServices as $key => $sale)
-                            <tr class="hover:bg-gray-50 divide-x divide-gray-100 dark:divide-white/10 divide-y dark:hover:bg-white/5 transition">
-                                <td class="px-4 py-3 text-center text-gray-500">{{ $key + 1 }}</td>
-                                <td class="px-4 py-3 font-medium">{{ $sale->extraService->title ?? 'N/A' }}</td>
-                                <td class="px-4 py-3 text-right">{{ $sale->quantity ?? 1 }}</td>
-                                <td class="px-4 py-3 text-right font-mono">{{ number_format($sale->unit_price ?? 0) }}</td>
-                                <td class="px-4 py-3 text-right font-mono font-semibold">{{ number_format(($sale->unit_price ?? 0) * ($sale->quantity ?? 1)) }}</td>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100 dark:divide-white/10">
+                        @if (!$this->extraServices)
+                            <tr>
+                                <td colspan="5" class="px-4 py-6 text-center text-gray-500">No extra services found.</td>
                             </tr>
-                        @endforeach
-                    @endif
-                </tbody>
-            </table>
-        </x-filament::section>
+                        @else
+                            @foreach ($this->extraServices as $key => $sale)
+                                <tr class="hover:bg-gray-50 divide-x divide-gray-100 dark:divide-white/10 divide-y dark:hover:bg-white/5 transition">
+                                    <td class="px-4 py-3 text-center text-gray-500">{{ $key + 1 }}</td>
+                                    <td class="px-4 py-3 font-medium">{{ $sale->extraService->title ?? 'N/A' }}</td>
+                                    <td class="px-4 py-3 text-right">{{ $sale->quantity ?? 1 }}</td>
+                                    <td class="px-4 py-3 text-right font-mono">{{ number_format($sale->unit_price ?? 0) }}</td>
+                                    <td class="px-4 py-3 text-right font-mono font-semibold">{{ number_format(($sale->unit_price ?? 0) * ($sale->quantity ?? 1)) }}</td>
+                                </tr>
+                            @endforeach
+                        @endif
+                    </tbody>
+                </table>
+            </x-filament::section>
+        @endcan
 
+        @can('therapist-report-detail-product')
         {{-- Products --}}
-        {{-- <x-filament::section>
-            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">Products</h3>
-            <div class="mb-3">
-                <span class="text-sm text-gray-500">Total: </span>
-                <span class="text-sm font-semibold text-gray-900 dark:text-white">
-                    {{ number_format($this->totalProductsEarnings) }}
-                </span>
-            </div>
-            <table class="w-full text-sm text-left border-collapse border border-gray-200 dark:border-white/10">
-                <thead class="bg-gray-100 text-gray-700 dark:bg-white/5 dark:text-gray-300">
-                    <tr class="border-b border-gray-200 dark:border-white/10">
-                        <th class="px-4 py-3 w-12 text-center">#</th>
-                        <th class="px-4 py-3">Product</th>
-                        <th class="px-4 py-3 text-right">Quantity</th>
-                        <th class="px-4 py-3 text-right">Unit Price</th>
-                        <th class="px-4 py-3 text-right">Total</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-gray-100 dark:divide-white/10">
-                    @if ([])
-                        <tr>
-                            <td colspan="5" class="px-4 py-6 text-center text-gray-500">No products found.</td>
+            <x-filament::section>
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">Products</h3>
+                <div class="mb-3">
+                    <span class="text-sm text-gray-500">Total: </span>
+                    <span class="text-sm font-semibold text-gray-900 dark:text-white">
+                        {{ number_format($this->totalProductSaleEarnings) }}
+                    </span>
+                </div>
+                <table class="w-full text-sm text-left border-collapse border border-gray-200 dark:border-white/10">
+                    <thead class="bg-gray-100 text-gray-700 dark:bg-white/5 dark:text-gray-300">
+                        <tr class="border-b border-gray-200 dark:border-white/10">
+                            <th class="px-4 py-3 w-12 text-center">#</th>
+                            <th class="px-4 py-3">Product</th>
+                            <th class="px-4 py-3 text-right">Quantity</th>
+                            <th class="px-4 py-3 text-right">Unit Price</th>
+                            <th class="px-4 py-3 text-right">Total</th>
                         </tr>
-                    @else
-                        @foreach ([] as $key => $sale)
-                            <tr class="hover:bg-gray-50 divide-x divide-gray-100 dark:divide-white/10 divide-y dark:hover:bg-white/5 transition">
-                                <td class="px-4 py-3 text-center text-gray-500">{{ $key + 1 }}</td>
-                                <td class="px-4 py-3 font-medium">{{ $sale->product->name ?? 'N/A' }}</td>
-                                <td class="px-4 py-3 text-right">{{ $sale->quantity }}</td>
-                                <td class="px-4 py-3 text-right font-mono">{{ number_format($sale->unit_price ?? 0) }}</td>
-                                <td class="px-4 py-3 text-right font-mono font-semibold">{{ number_format($sale->total_price ?? 0) }}</td>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100 dark:divide-white/10">
+                        @if ([])
+                            <tr>
+                                <td colspan="5" class="px-4 py-6 text-center text-gray-500">No products found.</td>
                             </tr>
-                        @endforeach
-                    @endif
-                </tbody>
-            </table>
-        </x-filament::section> --}}
-
+                        @else
+                            @foreach ($this->productSale as $key => $sale)
+                                <tr class="hover:bg-gray-50 divide-x divide-gray-100 dark:divide-white/10 divide-y dark:hover:bg-white/5 transition">
+                                    <td class="px-4 py-3 text-center text-gray-500">{{ $key + 1 }}</td>
+                                    <td class="px-4 py-3 font-medium">{{ $sale->product->name ?? 'N/A' }}</td>
+                                    <td class="px-4 py-3 text-right">{{ $sale->quantity }}</td>
+                                    <td class="px-4 py-3 text-right font-mono">{{ number_format($sale->unit_price ?? 0) }}</td>
+                                    <td class="px-4 py-3 text-right font-mono font-semibold">{{ number_format($sale->total_price ?? 0) }}</td>
+                                </tr>
+                            @endforeach
+                        @endif
+                    </tbody>
+                </table>
+            </x-filament::section>
+        @endcan
     </x-filament::section>
 
 </x-filament-panels::page>

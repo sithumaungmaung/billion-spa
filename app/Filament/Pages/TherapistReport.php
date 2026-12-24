@@ -5,6 +5,7 @@ namespace App\Filament\Pages;
 use App\Filament\Pages\BasePage;
 use App\Models\Branch;
 use App\Models\DailyRoomRecord;
+use App\Models\InvoiceRoom;
 use App\Models\Therapist;
 use App\Service\CustomPaginator;
 use BackedEnum;
@@ -20,7 +21,7 @@ class TherapistReport extends BasePage
     // Permissions
     protected static function getPermissionName(): string
     {
-        return 'report-view';
+        return 'therapist-report';
     }
 
     protected static string | UnitEnum | null  $navigationGroup = 'Reports';
@@ -78,6 +79,7 @@ class TherapistReport extends BasePage
                             ->whereMonth('created_at', $this->selectedMonth)    
                             ->whereYear('created_at', $this->selectedYear)
                             ->select('id', 'therapist_id', 'service_type', 'start_time', 'end_time')
+                            ->whereNotNull('invoice_id')
                             ->get();
         
         $searchKeyword = $this->searchKeyword;

@@ -360,6 +360,11 @@ class RoomManagement extends BasePage implements HasForms
         if (!$dailyRoomRecord) {
               $this->notifyError('Error', 'This room has already been billed.');
         }
+       
+        if (Carbon::parse($dailyRoomRecord->end_time)->isPast()) {
+              $this->notifyError('Error', 'This room time is already up.');
+              return;
+        }
 
         $productSale = ProductSale::where('daily_room_record_id', $dailyRoomRecord->id)
                                 ->where('product_id', $this->selectedProductId)->first();
@@ -454,6 +459,11 @@ class RoomManagement extends BasePage implements HasForms
 
         $alreadyExists = ExtraServiceSale::where('extra_service_id', $this->selectedExtraServiceId)
                         ->where('daily_room_record_id', $this->selectedRoom->id)->first();
+
+        if (Carbon::parse($this->selectedRoom->end_time)->isPast()) {
+              $this->notifyError('Error', 'This room time is already up.');
+              return;
+        }
 
         if(!$alreadyExists){
 

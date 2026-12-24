@@ -63,7 +63,7 @@ class RolePermissionSeeder extends Seeder
             ],
 
             'report' => [
-                'report-view'
+                'report-view', 'therapist-report', 'therapist-report-detail' ,'therapist-report-detail-extra-service', 'therapist-report-detail-product'
             ],
 
             'add-prepaid-amount' => [
